@@ -16,7 +16,7 @@ enum CardInputValidator {
         limit: Int,
         message: inout String?
     ) {
-        let limited = String(newValue.prefix(limit))
+        let limited = newValue.limitedCardInput(to: limit)
         if limited != newValue {
             text = limited
             message = "Hai superato il massimo di \(limit) caratteri."
@@ -35,7 +35,7 @@ enum CardInputValidator {
         message: inout String?
     ) {
         let digitsOnly = newValue.filter(\.isNumber)
-        let limited = String(digitsOnly.prefix(limit))
+        let limited = digitsOnly.limitedCardInput(to: limit)
         if limited != newValue {
             text = limited
             message = digitsOnly.count > limit
@@ -57,7 +57,7 @@ enum CardInputValidator {
         message: inout String?
     ) {
         let oldValue = previousValue
-        let oldTrimmed = oldValue.trimmingCharacters(in: .whitespacesAndNewlines)
+        let oldTrimmed = oldValue.trimmedCardInput()
         let oldWasInvalid = !oldTrimmed.isEmpty && !isValidCode128Input(oldTrimmed)
 
         if oldWasInvalid && newValue.count > oldValue.count {
@@ -66,7 +66,7 @@ enum CardInputValidator {
             return
         }
 
-        let limited = String(newValue.prefix(limit))
+        let limited = newValue.limitedCardInput(to: limit)
         if limited != newValue {
             text = limited
             previousValue = limited
@@ -89,7 +89,7 @@ enum CardInputValidator {
             return limitMessage
         }
 
-        let normalized = pointsText.trimmingCharacters(in: .whitespacesAndNewlines)
+        let normalized = pointsText.trimmedCardInput()
         if normalized.isEmpty {
             return nil
         }
@@ -113,7 +113,7 @@ enum CardInputValidator {
             return limitMessage
         }
 
-        let normalized = barcodeText.trimmingCharacters(in: .whitespacesAndNewlines)
+        let normalized = barcodeText.trimmedCardInput()
         if normalized.isEmpty {
             return nil
         }
@@ -124,7 +124,7 @@ enum CardInputValidator {
     }
 
     static func normalizedTag(_ value: String) -> String {
-        value.trimmingCharacters(in: .whitespacesAndNewlines)
+        value.trimmedCardInput()
     }
 
     static func customTagValidationMessage(
@@ -148,7 +148,7 @@ enum CardInputValidator {
     }
 
     static func isValidCode128Input(_ value: String) -> Bool {
-        let trimmed = value.trimmingCharacters(in: .whitespacesAndNewlines)
+        let trimmed = value.trimmedCardInput()
         guard !trimmed.isEmpty else {
             return false
         }

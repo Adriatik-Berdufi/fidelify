@@ -228,11 +228,7 @@ struct CardDetailView: View {
     }
 
     private var parsedPointsInput: Int? {
-        guard let value = Int(pointsInputText.trimmingCharacters(in: .whitespacesAndNewlines)),
-              value > 0 else {
-            return nil
-        }
-        return value
+        CardNumberParser.positiveInteger(from: pointsInputText)
     }
 
     private func adjustPoints() {

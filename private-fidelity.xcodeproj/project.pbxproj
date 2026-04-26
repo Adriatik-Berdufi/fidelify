@@ -8,6 +8,11 @@
 
 /* Begin PBXBuildFile section */
 		285377472F9DFEBF00C62D04 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 285377462F9DFEBF00C62D04 /* SettingsView.swift */; };
+		287A89AF2FAF253C00E0FF16 /* CardInputUtils.swift in Sources */ = {isa = PBXBuildFile; fileRef = 287A89AE2FAF244B00E0FF16 /* CardInputUtils.swift */; };
+		287A89B12FAF3D8B00E0FF16 /* SettingsView+Models.swift in Sources */ = {isa = PBXBuildFile; fileRef = 287A89B02FAF3D8400E0FF16 /* SettingsView+Models.swift */; };
+		287A89B32FAF3D9C00E0FF16 /* SettingsView+Helpers.swift in Sources */ = {isa = PBXBuildFile; fileRef = 287A89B22FAF3D9800E0FF16 /* SettingsView+Helpers.swift */; };
+		287A89B52FAF3DAD00E0FF16 /* SettingsView+CardOperations.swift in Sources */ = {isa = PBXBuildFile; fileRef = 287A89B42FAF3DAA00E0FF16 /* SettingsView+CardOperations.swift */; };
+		287A89B92FAF4A3E00E0FF16 /* CardTransferCodec.swift in Sources */ = {isa = PBXBuildFile; fileRef = 287A89B82FAF4A2C00E0FF16 /* CardTransferCodec.swift */; };
 		287F800A2F9CA9C900A43069 /* BarcodeScannerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 287F80042F9CA9C900A43069 /* BarcodeScannerView.swift */; };
 		287F800B2F9CA9C900A43069 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 287F80052F9CA9C900A43069 /* ContentView.swift */; };
 		287F800C2F9CA9C900A43069 /* DemoCardData.swift in Sources */ = {isa = PBXBuildFile; fileRef = 287F80062F9CA9C900A43069 /* DemoCardData.swift */; };
@@ -17,10 +22,16 @@
 		287F80142F9CE20800A43069 /* EditCardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 287F80132F9CE20800A43069 /* EditCardView.swift */; };
 		287F80162F9CE23400A43069 /* AddCardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 287F80152F9CE23400A43069 /* AddCardView.swift */; };
 		287F801D2F9CE7E000A43069 /* README.md in Resources */ = {isa = PBXBuildFile; fileRef = 287F801C2F9CE7E000A43069 /* README.md */; };
+		28E4E3BF2FAF51E6004121C9 /* CardTransferModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 28E4E3BE2FAF51D5004121C9 /* CardTransferModels.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
 		285377462F9DFEBF00C62D04 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
+		287A89AE2FAF244B00E0FF16 /* CardInputUtils.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CardInputUtils.swift; sourceTree = "<group>"; };
+		287A89B02FAF3D8400E0FF16 /* SettingsView+Models.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "SettingsView+Models.swift"; sourceTree = "<group>"; };
+		287A89B22FAF3D9800E0FF16 /* SettingsView+Helpers.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "SettingsView+Helpers.swift"; sourceTree = "<group>"; };
+		287A89B42FAF3DAA00E0FF16 /* SettingsView+CardOperations.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "SettingsView+CardOperations.swift"; sourceTree = "<group>"; };
+		287A89B82FAF4A2C00E0FF16 /* CardTransferCodec.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CardTransferCodec.swift; sourceTree = "<group>"; };
 		287F80042F9CA9C900A43069 /* BarcodeScannerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BarcodeScannerView.swift; sourceTree = "<group>"; };
 		287F80052F9CA9C900A43069 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
 		287F80062F9CA9C900A43069 /* DemoCardData.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DemoCardData.swift; sourceTree = "<group>"; };
@@ -30,10 +41,26 @@
 		287F80132F9CE20800A43069 /* EditCardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EditCardView.swift; sourceTree = "<group>"; };
 		287F80152F9CE23400A43069 /* AddCardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AddCardView.swift; sourceTree = "<group>"; };
 		287F801C2F9CE7E000A43069 /* README.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = README.md; sourceTree = "<group>"; };
+		28E4E3BE2FAF51D5004121C9 /* CardTransferModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CardTransferModels.swift; sourceTree = "<group>"; };
 		28E8A7F12F93C4A100A60212 /* fidelify.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = fidelify.app; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
+		28E4E39D2FAF4E82004121C9 /* Components */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = Components;
+			sourceTree = "<group>";
+		};
+		28E4E3A82FAF4ED4004121C9 /* Theme */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = Theme;
+			sourceTree = "<group>";
+		};
+		28E4E3B32FAF4F01004121C9 /* Support */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = Support;
+			sourceTree = "<group>";
+		};
 		28E8A7F32F93C4A100A60212 /* private-fidelity */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			path = "private-fidelity";
@@ -55,6 +82,12 @@
 		287F80172F9CE49100A43069 /* Views */ = {
 			isa = PBXGroup;
 			children = (
+				28E4E3B32FAF4F01004121C9 /* Support */,
+				28E4E3A82FAF4ED4004121C9 /* Theme */,
+				28E4E39D2FAF4E82004121C9 /* Components */,
+				287A89B42FAF3DAA00E0FF16 /* SettingsView+CardOperations.swift */,
+				287A89B22FAF3D9800E0FF16 /* SettingsView+Helpers.swift */,
+				287A89B02FAF3D8400E0FF16 /* SettingsView+Models.swift */,
 				287F80152F9CE23400A43069 /* AddCardView.swift */,
 				287F80132F9CE20800A43069 /* EditCardView.swift */,
 				287F80112F9CE1E400A43069 /* CardDetailView.swift */,
@@ -76,6 +109,9 @@
 		287F80192F9CE49100A43069 /* Utils */ = {
 			isa = PBXGroup;
 			children = (
+				28E4E3BE2FAF51D5004121C9 /* CardTransferModels.swift */,
+				287A89B82FAF4A2C00E0FF16 /* CardTransferCodec.swift */,
+				287A89AE2FAF244B00E0FF16 /* CardInputUtils.swift */,
 			);
 			path = Utils;
 			sourceTree = "<group>";
@@ -134,6 +170,9 @@
 			dependencies = (
 			);
 			fileSystemSynchronizedGroups = (
+				28E4E39D2FAF4E82004121C9 /* Components */,
+				28E4E3A82FAF4ED4004121C9 /* Theme */,
+				28E4E3B32FAF4F01004121C9 /* Support */,
 				28E8A7F32F93C4A100A60212 /* private-fidelity */,
 			);
 			name = fidelify;
@@ -193,13 +232,19 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				287A89B92FAF4A3E00E0FF16 /* CardTransferCodec.swift in Sources */,
 				287F80142F9CE20800A43069 /* EditCardView.swift in Sources */,
 				287F800A2F9CA9C900A43069 /* BarcodeScannerView.swift in Sources */,
+				28E4E3BF2FAF51E6004121C9 /* CardTransferModels.swift in Sources */,
+				287A89B12FAF3D8B00E0FF16 /* SettingsView+Models.swift in Sources */,
 				287F800B2F9CA9C900A43069 /* ContentView.swift in Sources */,
 				287F80102F9CD1A000A43069 /* CardValidation.swift in Sources */,
 				287F800C2F9CA9C900A43069 /* DemoCardData.swift in Sources */,
 				285377472F9DFEBF00C62D04 /* SettingsView.swift in Sources */,
+				287A89B32FAF3D9C00E0FF16 /* SettingsView+Helpers.swift in Sources */,
+				287A89B52FAF3DAD00E0FF16 /* SettingsView+CardOperations.swift in Sources */,
 				287F800D2F9CA9C900A43069 /* Item.swift in Sources */,
+				287A89AF2FAF253C00E0FF16 /* CardInputUtils.swift in Sources */,
 				287F80122F9CE1E400A43069 /* CardDetailView.swift in Sources */,
 				287F80162F9CE23400A43069 /* AddCardView.swift in Sources */,
 			);

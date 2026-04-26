@@ -58,7 +58,7 @@ struct AddCardView: View {
 
     init(blockedBarcodes: Set<String>, onSaveDraft: @escaping (PendingCardDraft) -> Void) {
         self.blockedBarcodes = Set(
-            blockedBarcodes.map { $0.trimmingCharacters(in: .whitespacesAndNewlines) }
+            blockedBarcodes.map { $0.trimmedCardInput() }
         )
         self.saveMode = .deferred(onSaveDraft)
     }
@@ -281,8 +281,8 @@ struct AddCardView: View {
             }
             .onAppear {
                 previousBarcodeValue = barcodeValue
-                if ownerName.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
-                    ownerName = String(defaultOwnerName.prefix(CardInputLimits.ownerName))
+                if ownerName.trimmedCardInput().isEmpty {
+                    ownerName = defaultOwnerName.limitedCardInput(to: CardInputLimits.ownerName)
                 }
             }
         }
@@ -300,7 +300,7 @@ struct AddCardView: View {
 
     private var duplicateCard: Item? {
         existingCards.first {
-            $0.barcodeValue.trimmingCharacters(in: .whitespacesAndNewlines) == normalizedBarcodeValue
+            $0.barcodeValue.trimmedCardInput() == normalizedBarcodeValue
         }
     }
 
@@ -312,11 +312,11 @@ struct AddCardView: View {
     }
 
     private var normalizedStoreName: String {
-        storeName.trimmingCharacters(in: .whitespacesAndNewlines)
+        storeName.trimmedCardInput()
     }
 
     private var normalizedBarcodeValue: String {
-        barcodeValue.trimmingCharacters(in: .whitespacesAndNewlines)
+        barcodeValue.trimmedCardInput()
     }
 
     private var scannerAlertIsPresented: Binding<Bool> {
@@ -332,7 +332,7 @@ struct AddCardView: View {
 
     private func saveCard() {
         let draft = PendingCardDraft(
-            ownerName: ownerName.trimmingCharacters(in: .whitespacesAndNewlines),
+            ownerName: ownerName.trimmedCardInput(),
             storeName: normalizedStoreName,
             barcodeValue: normalizedBarcodeValue,
             points: parsedPoints,
@@ -361,7 +361,7 @@ struct AddCardView: View {
     }
 
     private var parsedPoints: Int {
-        max(0, Int(pointsText.trimmingCharacters(in: .whitespacesAndNewlines)) ?? 0)
+        CardNumberParser.nonNegativeInteger(from: pointsText)
     }
 
     private var barcodeValidationMessage: String? {

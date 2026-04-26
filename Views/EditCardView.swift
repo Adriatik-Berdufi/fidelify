@@ -109,9 +109,9 @@ struct EditCardView: View {
                 ToolbarItem(placement: .confirmationAction) {
                     Button("Salva") {
                         guard isFormValid else { return }
-                        card.ownerName = draftOwnerName.trimmingCharacters(in: .whitespacesAndNewlines)
-                        card.storeName = draftStoreName.trimmingCharacters(in: .whitespacesAndNewlines)
-                        card.barcodeValue = draftBarcodeValue.trimmingCharacters(in: .whitespacesAndNewlines)
+                        card.ownerName = draftOwnerName.trimmedCardInput()
+                        card.storeName = draftStoreName.trimmedCardInput()
+                        card.barcodeValue = draftBarcodeValue.trimmedCardInput()
                         card.points = parsedDraftPoints
                         card.tag = draftTag
                         card.colorID = draftColorID
@@ -160,14 +160,14 @@ struct EditCardView: View {
         ownerLimitMessage == nil &&
         storeLimitMessage == nil &&
         barcodeLimitMessage == nil &&
-        !draftStoreName.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty &&
-        !draftBarcodeValue.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty &&
+        !draftStoreName.trimmedCardInput().isEmpty &&
+        !draftBarcodeValue.trimmedCardInput().isEmpty &&
         CardInputValidator.isValidCode128Input(draftBarcodeValue) &&
         pointsValidationMessage == nil
     }
 
     private var parsedDraftPoints: Int {
-        max(0, Int(draftPointsText.trimmingCharacters(in: .whitespacesAndNewlines)) ?? 0)
+        CardNumberParser.nonNegativeInteger(from: draftPointsText)
     }
 
     private var pointsValidationMessage: String? {
