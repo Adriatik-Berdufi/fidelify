@@ -76,11 +76,29 @@ private-fidelity/
 │  ├─ Assets.xcassets
 │  └─ PrivateFidelityApp.swift
 ├─ Views/
-│  ├─ ContentView.swift
 │  ├─ AddCardView.swift
-│  ├─ EditCardView.swift
-│  ├─ CardDetailView.swift
 │  └─ BarcodeScannerView.swift
+│  ├─ CardDetailView.swift
+│  ├─ ContentView.swift
+│  ├─ EditCardView.swift
+│  ├─ SettingsView.swift
+│  ├─ SettingsView+CardOperations.swift
+│  ├─ SettingsView+Helpers.swift
+│  ├─ SettingsView+Models.swift
+│  ├─ Components/
+│  │  ├─ ActivityView.swift
+│  │  ├─ CardRowView.swift
+│  │  ├─ EmptyStateView.swift
+│  │  ├─ ExportCardsView.swift
+│  │  ├─ SettingsManagementViews.swift
+│  │  └─ ShareSheetItem.swift
+│  ├─ Support/
+│  │  ├─ BarcodeGenerator.swift
+│  │  ├─ CardDropDelegate.swift
+│  │  └─ CardTagCatalog.swift
+│  └─ Theme/
+│     ├─ AppTheme.swift
+│     └─ StyledTextField.swift
 ├─ Models/
 │  └─ Item.swift
 ├─ Validation/
@@ -88,7 +106,9 @@ private-fidelity/
 ├─ SeedData/
 │  └─ DemoCardData.swift
 ├─ Utils/
-│  └─ (placeholder per helper condivisi)
+│  ├─ CardInputUtils.swift
+│  ├─ CardTransferCodec.swift
+│  └─ CardTransferModels.swift
 └─ README.md
 ```
 
